@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.16)
+project(osm_router CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+set(CMAKE_CXX_FLAGS_RELEASE "-O2 -march=native")
+add_executable(router
+  src/main.cpp src/osm_parser.cpp src/graph.cpp src/router.cpp src/svg_writer.cpp)
+target_include_directories(router PRIVATE src)
